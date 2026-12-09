@@ -3,144 +3,111 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Burgut Fitnes – zamonaviy sport zali</title>
-  <meta name="description" content="Burgut Fitnes: zamonaviy trenajyorlar, guruh mashg'ulotlari va shaxsiy murabbiylar. Birinchi mashg'ulot bepul.">
+  <title>Burgut Fitnes – Farg'onadagi zamonaviy sport zali</title>
+  <meta name="description" content="Burgut Fitnes: zamonaviy trenajyor zali, tajribali murabbiylar va qulay narxlar. Birinchi mashg'ulot bepul.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Burgut Fitnes – bosh sahifa">
-      <svg class="brand-mark" viewBox="0 0 48 32" aria-hidden="true"><path d="M0 4 L20 12 L24 2 L28 12 L48 4 L38 18 L27 16 L24 30 L21 16 L10 18 Z"/></svg>
-      <span>Burgut Fitnes</span>
-    </a>
-    <nav class="main-nav" aria-label="Asosiy menyu">
-      <a href="index.html" aria-current="page">Bosh sahifa</a>
-      <a href="narxlar.html">Narxlar</a>
-      <a href="jadval.html">Jadval</a>
-    </nav>
-    <a class="btn btn-primary btn-sm" href="jadval.html">Bepul mashg'ulot</a>
+    <div class="container header-row">
+      <a class="logo" href="index.html"><span class="logo-dot" aria-hidden="true"></span>Burgut Fitnes</a>
+      <nav class="main-nav" aria-label="Asosiy menyu">
+        <a href="index.html" aria-current="page">Bosh sahifa</a>
+        <a href="narxlar.html">Abonementlar</a>
+        <a href="jadval.html">Murabbiylar va jadval</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="jadval.html#sinov">Bepul sinov darsi</a>
+    </div>
   </header>
 
   <main>
-    <!-- HERO -->
     <section class="hero">
-      <div class="hero-text">
-        <p class="pill">Farg'onadagi yangi avlod fitnes zali</p>
-        <h1>Kuchni <span class="grad">havoga</span> ko'taring.</h1>
-        <p class="lead">Zamonaviy trenajyorlar, tajribali murabbiylar va sizga mos dastur. Boshlovchi bo'lsangiz ham, tajribali sportchi bo'lsangiz ham, natijaga birga erishamiz.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="jadval.html">Mashg'ulotga yozilish</a>
-          <a class="btn btn-ghost" href="narxlar.html">Narxlarni ko'rish</a>
-        </div>
-      </div>
-
-      <div class="hero-visual" aria-hidden="true">
-        <div class="glow"></div>
-        <div class="emblem">
-          <svg viewBox="0 0 48 32"><path d="M0 4 L20 12 L24 2 L28 12 L48 4 L38 18 L27 16 L24 30 L21 16 L10 18 Z"/></svg>
-        </div>
-        <div class="chip chip-a"><strong>06:00</strong> zal ochiladi</div>
-        <div class="chip chip-b"><strong>1-kun</strong> bepul sinov</div>
-      </div>
-    </section>
-
-    <!-- RAQAMLAR -->
-    <section class="stats" aria-label="Raqamlarda zal">
-      <div><strong>500+</strong><span>faol a'zo</span></div>
-      <div><strong>15</strong><span>malakali murabbiy</span></div>
-      <div><strong>40+</strong><span>haftalik guruh mashg'uloti</span></div>
-      <div><strong>7 kun</strong><span>har kuni ochiq</span></div>
-    </section>
-
-    <!-- XIZMATLAR -->
-    <section class="section" id="services">
-      <div class="section-head">
-        <h2>Natija uchun kerak hamma narsa</h2>
-        <p>Jihozlar, dastur va jamoa bir joyda.</p>
-      </div>
-      <div class="bento">
-        <article class="tile tile-large">
-          <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg></div>
-          <h3>Trenajyorlar zali</h3>
-          <p>Kardio zona, erkin og'irliklar va kuch mashqlari uchun jihozlar. Har kuni tozalanadi va tekshiriladi, shuning uchun navbat kutmasdan mashq qilasiz.</p>
-        </article>
-        <article class="tile">
-          <div class="icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.5 6 5.5"/></svg></div>
-          <h3>Guruh mashg'ulotlari</h3>
-          <p>Kross-trening, yoga va stretching. Guruhda motivatsiya yuqori bo'ladi.</p>
-        </article>
-        <article class="tile">
-          <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
-          <h3>Shaxsiy murabbiy</h3>
-          <p>Ozish, massa yig'ish yoki chidamlilik: maqsadingizga mos dastur tuzamiz.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- MURABBIYLAR -->
-    <section class="section" id="trainers">
-      <div class="section-head">
-        <h2>Murabbiylar jamoasi</h2>
-        <p>Har biri o'z yo'nalishida tajribaga ega.</p>
-      </div>
-      <div class="trainers">
-        <article class="trainer"><div class="avatar">K</div><h3>Kevin</h3><p>Kuch mashqlari, 8 yillik tajriba</p></article>
-        <article class="trainer"><div class="avatar">F</div><h3>Fezot</h3><p>Yoga va stretching, 6 yillik tajriba</p></article>
-        <article class="trainer"><div class="avatar">A</div><h3>Abdulloh</h3><p>Kross-trening va kardio, 5 yillik tajriba</p></article>
-      </div>
-    </section>
-
-    <!-- FIKRLAR -->
-    <section class="section" id="reviews">
-      <div class="section-head">
-        <h2>A'zolarimiz nima deydi</h2>
-      </div>
-      <div class="reviews">
-        <blockquote><p>Uch oyda 9 kg ozdim. Murabbiy har haftada dasturni o'zgartirib turdi.</p><footer>Rahmatillo, a'zo</footer></blockquote>
-        <blockquote><p>Zal toza, jihozlar yangi. Ertalab 6 da kelsam ham hamma narsa tayyor.</p><footer>Jaxongir, a'zo</footer></blockquote>
-        <blockquote><p>Guruh mashg'ulotlari tufayli birinchi marta mashqni tashlab ketmadim.</p><footer>Muhammadaziz, a'zo</footer></blockquote>
-      </div>
-    </section>
-
-    <!-- ISH VAQTI + CTA -->
-    <section class="section" id="hours">
-      <div class="cta">
+      <div class="container hero-grid">
         <div>
-          <h2>Birinchi mashg'ulot bepul</h2>
-          <p>Sport kiyimi va yangi poyabzal olib keling, qolganini biz hal qilamiz.</p>
-          <a class="btn btn-dark" href="jadval.html">Joyni band qilish</a>
+          <p class="eyebrow">Farg'onadagi zamonaviy sport zali</p>
+          <h1>Kuchingni kashf et</h1>
+          <p class="lead">Zamonaviy trenajyor zali, tajribali murabbiylar va qulay narxlar. Birinchi mashg'ulot – bepul.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="narxlar.html">Abonement tanlash</a>
+            <a class="btn btn-outline" href="jadval.html#sinov">Bepul sinov darsi</a>
+          </div>
         </div>
-        <dl class="hours">
-          <div><dt>Dushanba – Juma</dt><dd>06:00 – 23:00</dd></div>
-          <div><dt>Shanba</dt><dd>07:00 – 22:00</dd></div>
-          <div><dt>Yakshanba</dt><dd>08:00 – 20:00</dd></div>
-        </dl>
+        <!-- Rasm qo'yish uchun: <div class="rasm"> ichini <img src="images/zal.jpg" alt="Zal ichi"> ga almashtiring -->
+        <div class="rasm" role="img" aria-label="Rasm uchun joy: sport zal ichi">
+          <span>RASM<small>sport zal ichi, trenajyorlar</small></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Nega aynan biz?</h2>
+        <p class="sub">Uch sabab, bitta maqsad.</p>
+        <div class="grid-3">
+          <article class="card">
+            <span class="num">01</span>
+            <h3>Zamonaviy trenajyorlar</h3>
+            <p>Kuch, kardio va erkin og'irliklar uchun yangi jihozlar. Har kuni tozalanadi.</p>
+          </article>
+          <article class="card">
+            <span class="num">02</span>
+            <h3>Tajribali murabbiylar</h3>
+            <p>Har bir murabbiy sizning maqsadingizga mos dastur tuzib beradi.</p>
+          </article>
+          <article class="card">
+            <span class="num">03</span>
+            <h3>Kun bo'yi ochiq</h3>
+            <p>Har kuni 06:00 dan 23:00 gacha, hatto dam olish kunlari ham.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="container grid-3">
+        <div><strong>1 200+</strong><span>faol a'zo</span></div>
+        <div><strong>15</strong><span>murabbiy</span></div>
+        <div><strong>8</strong><span>yo'nalish: fitnes, boks, yoga va boshqalar</span></div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="cta">
+          <div>
+            <h2>Birinchi mashg'ulot – bepul</h2>
+            <p>Telefon raqamingizni qoldiring, murabbiy siz bilan bog'lanadi.</p>
+          </div>
+          <a class="btn btn-white" href="jadval.html#sinov">Yozilish</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-col">
-      <p class="footer-brand">Burgut Fitnes</p>
-      <p>Farg'ona shahar, Codial o'quv markazi ro'parasida</p>
-      <p><a href="tel:+998330851515">+998 33 085 15 15</a></p>
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">Burgut Fitnes</p>
+        <p>Zamonaviy sport zali · Farg'ona</p>
+      </div>
+      <div>
+        <p class="footer-title">Aloqa</p>
+        <p>Farg'ona shahar, Codial o'quv markazi ro'parasida</p>
+        <p><a href="tel:+998330851515">+998 33 085 15 15</a></p>
+        <p>Har kuni 06:00–23:00</p>
+      </div>
+      <div>
+        <p class="footer-title">Sahifalar</p>
+        <p><a href="index.html">Bosh sahifa</a></p>
+        <p><a href="narxlar.html">Abonementlar</a></p>
+        <p><a href="jadval.html">Murabbiylar va jadval</a></p>
+      </div>
     </div>
-    <div class="footer-col">
-      <p class="footer-title">Sahifalar</p>
-      <p><a href="index.html">Bosh sahifa</a></p>
-      <p><a href="narxlar.html">Narxlar</a></p>
-      <p><a href="jadval.html">Jadval</a></p>
-    </div>
-    <div class="footer-col">
-      <p class="footer-title">Ijtimoiy tarmoqlar</p>
-      <p><a href="#">Instagram</a></p>
-      <p><a href="#">Telegram</a></p>
-    </div>
-    <p class="copy">© 2026 Burgut Fitnes</p>
+    <div class="container copy">© 2026 Burgut Fitnes · o'quv loyihasi</div>
   </footer>
 
 </body>

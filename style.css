@@ -1,226 +1,175 @@
-/* Burgut Fitnes – umumiy uslublar (barcha sahifalar uchun) */
+/* Burgut Fitnes – umumiy uslub (barcha sahifalar uchun) */
 
 :root {
-  --bg: #12151a;
-  --bg-2: #181c23;
-  --surface: #1e232c;
-  --line: #2b323d;
-  --text: #f3f5f7;
-  --muted: #a3adba;
-  --amber: #ffb020;
-  --orange: #ff6a1a;
-  --grad: linear-gradient(135deg, var(--amber), var(--orange));
-  --radius: 20px;
-  --font-head: "Outfit", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --asosiy: #F2541B;
+  --toq: #14161C;
+  --och: #FFF3EC;
+  --matn: #14161C;
+  --kulrang: #5F6573;
+  --chegara: #E9E1DB;
+  --urgu: #FF8A5B;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 1.0625rem;
-  line-height: 1.65;
-  color: var(--text);
-  background: var(--bg);
-}
-
+body { margin: 0; font-family: var(--font); font-size: 18px; line-height: 1.6; color: var(--matn); background: #fff; }
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
-h1, h2, h3 { font-family: var(--font-head); line-height: 1.08; margin: 0; }
 p { margin: 0; }
+h1, h2, h3 { margin: 0; line-height: 1.15; font-weight: 700; }
+h1 { font-size: clamp(2.4rem, 6vw, 3.375rem); letter-spacing: -0.02em; }   /* 54px */
+h2 { font-size: clamp(1.8rem, 4vw, 2.25rem); letter-spacing: -0.01em; }    /* 36px */
+h3 { font-size: 1.25rem; font-weight: 600; }                              /* 20px */
+:focus-visible { outline: 3px solid var(--urgu); outline-offset: 3px; }
 
-/* ---------- Menyu ---------- */
-.site-header {
-  position: sticky; top: 0; z-index: 20;
-  display: flex; align-items: center; justify-content: space-between;
-  flex-wrap: wrap; gap: 0.75rem 1.5rem;
-  padding: 0.9rem clamp(1rem, 5vw, 4rem);
-  background: rgba(18, 21, 26, 0.72);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--line);
-}
-.brand {
-  display: flex; align-items: center; gap: 0.6rem;
-  text-decoration: none; font-family: var(--font-head);
-  font-weight: 700; font-size: 1.4rem;
-}
-.brand-mark { width: 38px; height: 26px; fill: var(--amber); }
-.main-nav { display: flex; gap: 0.25rem; margin-left: auto; }
-.main-nav a {
-  text-decoration: none; color: var(--muted); font-weight: 500;
-  padding: 0.5rem 1rem; border-radius: 999px;
-  transition: color 0.2s, background-color 0.2s;
-}
-.main-nav a:hover { color: var(--text); background: var(--surface); }
-.main-nav a[aria-current="page"] { color: var(--text); background: var(--surface); }
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* ---------- Header ---------- */
+.site-header { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--chegara); }
+.header-row { display: flex; align-items: center; gap: 1rem 2rem; padding-block: 14px; flex-wrap: wrap; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; text-decoration: none; }
+.logo-dot { width: 22px; height: 22px; border-radius: 50%; background: var(--asosiy); }
+.main-nav { display: flex; gap: 28px; margin-left: auto; font-size: 0.95rem; }
+.main-nav a { text-decoration: none; font-weight: 500; padding: 4px 0; border-bottom: 2px solid transparent; }
+.main-nav a:hover { color: var(--asosiy); }
+.main-nav a[aria-current="page"] { color: var(--asosiy); border-bottom-color: var(--asosiy); }
 
 /* ---------- Tugmalar ---------- */
 .btn {
-  display: inline-block; cursor: pointer;
-  padding: 0.9rem 1.6rem; border-radius: 999px; border: 1.5px solid transparent;
-  font: inherit; font-weight: 600; text-decoration: none;
-  transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s, border-color 0.2s;
+  display: inline-block; cursor: pointer; font: inherit; font-size: 1rem; font-weight: 600;
+  padding: 13px 24px; border-radius: 8px; border: 1.5px solid transparent; text-decoration: none;
+  transition: background-color .15s, color .15s, border-color .15s;
 }
-.btn-sm { padding: 0.6rem 1.2rem; font-size: 0.95rem; }
-.btn-primary { background: var(--grad); color: #1a1205; box-shadow: 0 8px 24px rgba(255, 106, 26, 0.3); }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(255, 106, 26, 0.45); }
-.btn-ghost { border-color: var(--line); color: var(--text); }
-.btn-ghost:hover { border-color: var(--muted); background: var(--surface); }
-.btn-dark { background: #14110a; color: var(--amber); }
-.btn-dark:hover { transform: translateY(-2px); }
+.btn-sm { padding: 9px 18px; font-size: 0.9rem; }
+.btn-primary { background: var(--asosiy); color: #fff; }
+.btn-primary:hover { background: #d9460f; }
+.btn-outline { background: transparent; border-color: var(--asosiy); color: var(--asosiy); }
+.btn-outline:hover { background: var(--och); }
+.btn-white { background: #fff; color: var(--asosiy); }
+.btn-white:hover { background: var(--och); }
 
 /* ---------- Hero ---------- */
-.hero {
-  position: relative; overflow: hidden;
-  display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 2rem;
-  min-height: 82vh;
-  padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 5vw, 4rem);
-  max-width: 82rem; margin: 0 auto;
-}
-.pill {
-  display: inline-block; margin-bottom: 1.5rem;
-  padding: 0.4rem 1rem; border-radius: 999px;
-  background: var(--surface); border: 1px solid var(--line);
-  color: var(--amber); font-size: 0.9rem; font-weight: 500;
-}
-.hero h1 { font-size: clamp(3rem, 8vw, 6rem); font-weight: 800; letter-spacing: -0.02em; }
-.grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.lead { max-width: 33rem; margin: 1.5rem 0 2.2rem; font-size: 1.15rem; color: var(--muted); }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.hero { background: var(--och); padding: clamp(40px, 7vw, 88px) 0; }
+.hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+.eyebrow { color: var(--asosiy); font-size: 0.8rem; font-weight: 600; margin-bottom: 16px; }
+.lead { max-width: 30rem; margin: 20px 0 32px; color: var(--kulrang); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-.hero-visual { position: relative; display: grid; place-items: center; min-height: 380px; }
-.glow {
-  position: absolute; width: 90%; aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 140, 30, 0.5), rgba(255, 106, 26, 0) 68%);
-  filter: blur(20px);
-}
-.emblem {
-  position: relative; width: min(68%, 280px); aspect-ratio: 1;
-  display: grid; place-items: center; border-radius: 32%;
-  background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.03));
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
-  transform: rotate(-6deg);
-}
-.emblem svg { width: 62%; fill: var(--amber); transform: rotate(6deg); }
-.chip {
-  position: absolute; padding: 0.6rem 1rem; border-radius: 14px;
-  background: rgba(30, 35, 44, 0.9); border: 1px solid var(--line);
-  backdrop-filter: blur(8px); font-size: 0.9rem; color: var(--muted);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
-}
-.chip strong { color: var(--text); font-family: var(--font-head); font-size: 1.05rem; margin-right: 0.3rem; }
-.chip-a { top: 12%; right: 2%; }
-.chip-b { bottom: 12%; left: 0; }
-
-/* ---------- Raqamlar ---------- */
-.stats {
-  display: grid; grid-template-columns: repeat(4, 1fr);
-  max-width: 82rem; margin: 0 auto;
-  border-block: 1px solid var(--line);
-}
-.stats div { padding: 1.8rem 1rem; text-align: center; border-left: 1px solid var(--line); }
-.stats div:first-child { border-left: 0; }
-.stats strong { display: block; font-family: var(--font-head); font-size: clamp(1.8rem, 4vw, 2.6rem); }
-.stats span { color: var(--muted); font-size: 0.95rem; }
+/* Rasm uchun joy (placeholder) */
+.rasm { display: grid; place-items: center; min-height: 340px; border-radius: 24px; background: #fff; color: #9aa0ac; text-align: center; overflow: hidden; }
+.rasm span { font-weight: 600; font-size: 0.8rem; letter-spacing: 0.08em; }
+.rasm small { display: block; margin-top: 4px; font-weight: 400; letter-spacing: 0; font-size: 0.8rem; }
+.rasm img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* ---------- Bo'limlar ---------- */
-.section { max-width: 82rem; margin: 0 auto; padding: clamp(3rem, 7vw, 6rem) clamp(1rem, 5vw, 4rem); }
-.section-head { margin-bottom: 2.2rem; }
-.section-head h2 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; letter-spacing: -0.01em; }
-.section-head p { margin-top: 0.6rem; color: var(--muted); }
+.section { padding: clamp(48px, 7vw, 88px) 0; }
+.section-tight { padding-top: clamp(32px, 5vw, 56px); }
+.sub { margin: 8px 0 36px; color: var(--kulrang); font-size: 1rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 
-.bento { display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: auto auto; gap: 1.2rem; }
-.tile {
-  padding: 1.8rem; border-radius: var(--radius);
-  background: var(--surface); border: 1px solid var(--line);
-  transition: transform 0.25s, border-color 0.25s;
-}
-.tile:hover { transform: translateY(-4px); border-color: #4a3a22; }
-.tile-large { grid-row: span 2; display: flex; flex-direction: column; justify-content: flex-end; min-height: 320px;
-  background: linear-gradient(160deg, #2a2216, var(--surface) 60%); }
-.tile h3 { font-size: 1.6rem; font-weight: 700; margin: 1.1rem 0 0.5rem; }
-.tile p { color: var(--muted); max-width: 30rem; }
-.icon { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 16px; background: var(--grad); }
-.icon svg { width: 26px; height: 26px; fill: none; stroke: #1a1205; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.card { padding: 28px; background: #fff; border: 1px solid var(--chegara); border-radius: 16px; }
+.card h3 { margin: 18px 0 8px; }
+.card p { color: var(--kulrang); font-size: 1rem; }
+.num { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--och); color: var(--asosiy); font-weight: 600; font-size: 0.85rem; }
 
-.trainers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
-.trainer { padding: 1.6rem; border-radius: var(--radius); background: var(--bg-2); border: 1px solid var(--line); }
-.avatar {
-  width: 72px; height: 72px; display: grid; place-items: center; border-radius: 50%;
-  font-family: var(--font-head); font-weight: 700; font-size: 1.4rem; color: #1a1205; background: var(--grad);
-}
-.trainer h3 { font-size: 1.3rem; margin: 1rem 0 0.3rem; }
-.trainer p { color: var(--muted); font-size: 0.95rem; }
+/* ---------- Raqamlar ---------- */
+.stats { background: var(--toq); color: #fff; padding: 52px 0; }
+.stats strong { display: block; font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 700; line-height: 1.1; }
+.stats span { color: #b8bdc9; font-size: 0.95rem; }
 
-.reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
-.reviews blockquote { margin: 0; padding: 1.6rem; border-radius: var(--radius); background: var(--surface); border-left: 4px solid var(--amber); }
-.reviews p { font-size: 1.05rem; }
-.reviews footer { margin-top: 1rem; color: var(--muted); font-size: 0.92rem; }
+/* ---------- CTA ---------- */
+.cta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; padding: clamp(24px, 4vw, 40px); background: var(--asosiy); color: #fff; border-radius: 16px; }
+.cta h2 { font-size: clamp(1.5rem, 3.5vw, 1.9rem); }
+.cta p { margin-top: 6px; font-size: 1rem; opacity: 0.92; }
 
-/* ---------- CTA + ish vaqti ---------- */
-.cta {
-  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem; align-items: center;
-  padding: clamp(1.8rem, 5vw, 3.5rem); border-radius: 28px;
-  background: var(--grad); color: #1a1205;
-}
-.cta h2 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; }
-.cta p { margin: 0.8rem 0 1.6rem; max-width: 28rem; font-weight: 500; }
-.hours { margin: 0; padding: 1.2rem 1.5rem; border-radius: 18px; background: rgba(20, 17, 10, 0.88); color: var(--text); }
-.hours div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid #3a3326; }
-.hours div:last-child { border-bottom: 0; }
-.hours dt { color: var(--muted); }
-.hours dd { margin: 0; font-weight: 600; color: var(--amber); }
-
-/* ---------- Pastki qism ---------- */
-.site-footer {
-  display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem;
-  padding: 3rem clamp(1rem, 5vw, 4rem) 1.5rem; margin-top: 2rem;
-  background: var(--bg-2); border-top: 1px solid var(--line); color: var(--muted);
-}
-.site-footer p { margin-bottom: 0.35rem; }
+/* ---------- Footer ---------- */
+.site-footer { background: var(--toq); color: #b8bdc9; padding: 56px 0 24px; font-size: 0.95rem; }
+.footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 32px; }
+.site-footer p { margin-bottom: 6px; }
 .site-footer a { text-decoration: none; }
-.site-footer a:hover { color: var(--amber); }
-.footer-brand { font-family: var(--font-head); font-weight: 700; font-size: 1.5rem; color: var(--text); }
-.footer-title { color: var(--text); font-weight: 600; }
-.copy { grid-column: 1 / -1; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: 0.9rem; }
+.site-footer a:hover { color: var(--urgu); }
+.footer-brand { color: #fff; font-weight: 700; font-size: 1.15rem; }
+.footer-title { color: #fff; font-weight: 600; }
+.copy { margin-top: 32px; padding-top: 20px; border-top: 1px solid #2a2d36; font-size: 0.85rem; }
 
 /* ---------- Sheriklar sahifalari uchun umumiy elementlar ---------- */
-.card { padding: 1.6rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
-input, select, textarea {
-  width: 100%; padding: 0.8rem 1rem; border-radius: 12px;
-  border: 1px solid var(--line); background: var(--bg-2); color: var(--text); font: inherit;
-}
-input:focus, select:focus, textarea:focus { outline: 2px solid var(--amber); border-color: transparent; }
-label { display: block; margin-bottom: 0.4rem; font-weight: 500; }
+input, select, textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--chegara); border-radius: 8px; background: #fff; color: var(--matn); font: inherit; font-size: 1rem; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--asosiy); border-color: transparent; }
+label { display: block; margin-bottom: 6px; font-weight: 500; font-size: 0.95rem; }
 table { width: 100%; border-collapse: collapse; }
-th, td { padding: 0.8rem 1rem; text-align: left; border-bottom: 1px solid var(--line); }
-th { color: var(--amber); font-weight: 600; }
+th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--chegara); }
+th { background: var(--och); font-weight: 600; font-size: 0.9rem; }
 
 /* ---------- Planshet va telefon ---------- */
 @media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; min-height: 0; }
-  .hero-visual { min-height: 300px; }
-  .stats { grid-template-columns: repeat(2, 1fr); }
-  .stats div:nth-child(3) { border-left: 0; }
-  .stats div:nth-child(n+3) { border-top: 1px solid var(--line); }
-  .bento, .trainers, .reviews, .cta { grid-template-columns: 1fr; }
-  .tile-large { grid-row: auto; min-height: 240px; }
-  .site-footer { grid-template-columns: 1fr 1fr; }
-  .site-footer .footer-col:first-child { grid-column: 1 / -1; }
+  .hero-grid, .grid-3, .footer-grid { grid-template-columns: 1fr; }
+  .rasm { min-height: 240px; }
+  .stats .grid-3 { gap: 28px; }
 }
-@media (max-width: 560px) {
-  .site-header .btn-sm { display: none; }
-  .main-nav { margin-left: 0; width: 100%; }
-  .main-nav a { padding: 0.5rem 0.8rem; }
-  .hero-actions .btn { width: 100%; text-align: center; }
-  .chip-a { right: 0; }
+@media (max-width: 640px) {
+  .header-row .btn { display: none; }
+  .main-nav { margin-left: 0; width: 100%; gap: 18px; flex-wrap: wrap; }
+  .actions .btn, .cta .btn { width: 100%; text-align: center; }
 }
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* ---------- Ichki sahifalar (Abonementlar, Murabbiylar va jadval) ---------- */
+.page-head { padding: clamp(36px, 6vw, 64px) 0 8px; }
+.page-head h1 { font-size: clamp(2rem, 5vw, 2.5rem); }
+.page-head .sub { margin-bottom: 8px; }
+.section-tight-top { padding: 24px 0 clamp(32px, 5vw, 56px); }
+.h2-sm { font-size: 1.5rem; }
+h2 + .table-wrap, h2 + .faq { margin-top: 24px; }
+
+/* Narx kartalari */
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+.plan { display: flex; flex-direction: column; gap: 14px; position: relative; padding: 32px; }
+.plan .btn { margin-top: auto; text-align: center; }
+.price { color: var(--kulrang); font-size: 0.95rem; }
+.price strong { color: var(--matn); font-size: 2.25rem; font-weight: 700; letter-spacing: -0.02em; margin-right: 4px; }
+.checks { list-style: none; margin: 6px 0 18px; padding: 0; display: grid; gap: 10px; font-size: 0.95rem; }
+.checks li { padding-left: 24px; position: relative; }
+.checks li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 10px; height: 10px; border-radius: 50%; background: var(--asosiy); }
+.plan-featured { background: var(--asosiy); border-color: var(--asosiy); color: #fff; box-shadow: 0 20px 40px rgba(242, 84, 27, 0.25); }
+.plan-featured .price, .plan-featured .price strong { color: #fff; }
+.plan-featured .checks li::before { background: #fff; }
+.badge { align-self: flex-start; padding: 4px 12px; border-radius: 999px; background: #fff; color: var(--asosiy); font-size: 0.75rem; font-weight: 600; }
+
+/* Jadval */
+.table-wrap { overflow-x: auto; border: 1px solid var(--chegara); border-radius: 16px; }
+.table-wrap table { min-width: 460px; font-size: 1rem; }
+.table-wrap tbody tr:last-child td { border-bottom: 0; }
+.table-wrap td:first-child { font-weight: 500; }
+
+/* Savollar */
+.faq { display: grid; gap: 12px; }
+.faq details { background: var(--och); border-radius: 12px; padding: 4px 22px; }
+.faq summary { cursor: pointer; list-style: none; padding: 16px 28px 16px 0; font-weight: 600; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: 1.5rem; font-weight: 400; color: var(--asosiy); }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { padding: 0 0 18px; color: var(--kulrang); font-size: 1rem; }
+
+/* Murabbiylar */
+.trainer { padding: 0; overflow: hidden; }
+.rasm.cream { background: var(--och); border-radius: 0; min-height: 220px; }
+.trainer-body { padding: 20px 24px 24px; }
+.trainer-body p { color: var(--kulrang); font-size: 0.95rem; margin-top: 4px; }
+
+/* Forma va manzil */
+.two-col { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: start; }
+.two-col .card { padding: 32px; }
+.field { margin-bottom: 16px; }
+.thanks { text-align: center; padding: 24px 0; }
+.thanks .sub { margin-bottom: 24px; }
+.thanks h2 { color: var(--asosiy); }
+.info dl { margin: 16px 0 20px; display: grid; gap: 2px; }
+.info dt { font-size: 0.8rem; color: var(--asosiy); font-weight: 600; margin-top: 10px; }
+.info dd { margin: 0; font-size: 1rem; }
+.info dd a { text-decoration: none; }
+.info .rasm.cream { border-radius: 12px; min-height: 140px; }
+[hidden] { display: none !important; }
+
+@media (max-width: 900px) {
+  .plans, .two-col { grid-template-columns: 1fr; }
 }

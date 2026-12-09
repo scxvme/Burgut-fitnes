@@ -1,27 +1,129 @@
 <!DOCTYPE html>
-<html>
+<html lang="uz">
 <head>
   <meta charset="UTF-8">
-  <title>Jadval</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Murabbiylar va jadval – Burgut Fitnes</title>
+  <meta name="description" content="Burgut Fitnes murabbiylari, guruh mashg'ulotlari jadvali va sinov darsiga yozilish.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <form id="forma">
-    <h2>Ro'yxatdan o'ting</h2>
-    <input type="text" placeholder="Ismingiz" required><br><br>
-    <input type="tel" placeholder="Telefon" required><br><br>
-    <button type="submit">Yuborish</button>
-  </form>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="logo" href="index.html"><span class="logo-dot" aria-hidden="true"></span>Burgut Fitnes</a>
+      <nav class="main-nav" aria-label="Asosiy menyu">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="narxlar.html">Abonementlar</a>
+        <a href="jadval.html" aria-current="page">Murabbiylar va jadval</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="jadval.html#sinov">Bepul sinov darsi</a>
+    </div>
+  </header>
 
-  <h2 id="rahmat" style="display:none;">Rahmat!</h2>
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <h1>Murabbiylarimiz</h1>
+        <p class="sub">Har bir yo'nalishning o'z ustasi bor.</p>
+      </div>
+    </section>
+
+    <section class="section-tight-top">
+      <div class="container grid-3">
+        <article class="card trainer"><div class="rasm cream" role="img" aria-label="Rasm uchun joy: Kevin"><span>RASM<small>murabbiy rasmi</small></span></div><div class="trainer-body"><h3>Kevin</h3><p>Kuch mashqlari · 7 yillik tajriba</p></div></article>
+        <article class="card trainer"><div class="rasm cream" role="img" aria-label="Rasm uchun joy: Fezot"><span>RASM<small>murabbiy rasmi</small></span></div><div class="trainer-body"><h3>Fezot</h3><p>Fitnes va yoga · 5 yillik tajriba</p></div></article>
+        <article class="card trainer"><div class="rasm cream" role="img" aria-label="Rasm uchun joy: Abdulloh"><span>RASM<small>murabbiy rasmi</small></span></div><div class="trainer-body"><h3>Abdulloh</h3><p>Boks · sport ustasi</p></div></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Guruh mashg'ulotlari jadvali</h2>
+        <p class="sub">Guruhga yozilish – abonement bilan bepul.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Kun</th><th>08:00</th><th>18:00</th><th>20:00</th></tr></thead>
+            <tbody><tr><td>Dushanba</td><td>Yoga</td><td>Boks</td><td>Funksional</td></tr><tr><td>Seshanba</td><td>Funksional</td><td>Yoga</td><td>Boks</td></tr><tr><td>Chorshanba</td><td>Yoga</td><td>Boks</td><td>Funksional</td></tr><tr><td>Payshanba</td><td>Funksional</td><td>Yoga</td><td>Boks</td></tr><tr><td>Juma</td><td>Yoga</td><td>Funksional</td><td>Boks</td></tr><tr><td>Shanba</td><td>—</td><td>Boks</td><td>Yoga</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight-top" id="sinov">
+      <div class="container two-col">
+        <div class="card">
+          <div id="formBox">
+            <h2 class="h2-sm">Sinov darsiga yozilish</h2>
+            <p class="sub">Murabbiy 1 soat ichida qo'ng'iroq qiladi.</p>
+            <form id="sinovForm">
+              <div class="field"><label for="ism">Ismingiz</label><input id="ism" name="ism" type="text" placeholder="Masalan: Ali" required></div>
+              <div class="field"><label for="tel">Telefon</label><input id="tel" name="tel" type="tel" placeholder="+998 __ ___ __ __" required></div>
+              <div class="field"><label for="yonalish">Yo'nalish</label>
+                <select id="yonalish" name="yonalish"><option>Fitnes</option><option>Boks</option><option>Yoga</option><option>Funksional</option></select>
+              </div>
+              <button class="btn btn-primary" type="submit">Yozilish</button>
+            </form>
+          </div>
+          <div id="thanks" class="thanks" hidden role="status">
+            <h2 class="h2-sm">Rahmat!</h2>
+            <p class="sub">Arizangiz qabul qilindi. Murabbiy tez orada siz bilan bog'lanadi.</p>
+            <button class="btn btn-outline" type="button" id="again">Yana ariza yuborish</button>
+          </div>
+        </div>
+
+        <div class="card info">
+          <h3>Bizning manzil</h3>
+          <dl>
+            <dt>Manzil</dt><dd>Farg'ona shahar, Codial o'quv markazi ro'parasida</dd>
+            <dt>Telefon</dt><dd><a href="tel:+998330851515">+998 33 085 15 15</a></dd>
+            <dt>Ish vaqti</dt><dd>Har kuni 06:00–23:00</dd>
+          </dl>
+          <div class="rasm cream" role="img" aria-label="Rasm uchun joy: xarita"><span>RASM<small>xarita</small></span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">Burgut Fitnes</p>
+        <p>Zamonaviy sport zali · Farg'ona</p>
+      </div>
+      <div>
+        <p class="footer-title">Aloqa</p>
+        <p>Farg'ona shahar, Codial o'quv markazi ro'parasida</p>
+        <p><a href="tel:+998330851515">+998 33 085 15 15</a></p>
+        <p>Har kuni 06:00–23:00</p>
+      </div>
+      <div>
+        <p class="footer-title">Sahifalar</p>
+        <p><a href="index.html">Bosh sahifa</a></p>
+        <p><a href="narxlar.html">Abonementlar</a></p>
+        <p><a href="jadval.html">Murabbiylar va jadval</a></p>
+      </div>
+    </div>
+    <div class="container copy">© 2026 Burgut Fitnes · o'quv loyihasi</div>
+  </footer>
 
   <script>
-    document.getElementById("forma").onsubmit = function (e) {
+    var form = document.getElementById("sinovForm");
+    var formBox = document.getElementById("formBox");
+    var thanks = document.getElementById("thanks");
+    form.addEventListener("submit", function (e) {
       e.preventDefault();
-      this.style.display = "none";
-      document.getElementById("rahmat").style.display = "block";
-    };
+      formBox.hidden = true;
+      thanks.hidden = false;
+    });
+    document.getElementById("again").addEventListener("click", function () {
+      form.reset();
+      thanks.hidden = true;
+      formBox.hidden = false;
+    });
   </script>
-
 </body>
 </html>
