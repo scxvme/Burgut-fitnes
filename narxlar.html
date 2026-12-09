@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do‘kon viktorinasi</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #172033;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+.container {
+    max-width: 500px;
+    margin: auto;
+    background: #26334d;
+    padding: 25px;
+    border-radius: 18px;
+}
+h1 { color: #55d6be; }
+button {
+    width: 100%;
+    padding: 15px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    cursor: pointer;
+    background: #405675;
+    color: white;
+}
+button:hover { background: #55a99b; }
+#result { font-size: 20px; margin: 20px; }
+#next { background: #16a085; }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>DO‘KON VIKTORINASI</h1>
+    <p id="number">Savol: 1/10</p>
+    <h2 id="question">Savol yuklanmoqda...</h2>
+
+    <div id="answers"></div>
+
+    <h3 id="result"></h3>
+    <p id="score">Ball: 0</p>
+
+    <button id="next" onclick="nextQuestion()" hidden>
+        Keyingi savol
+    </button>
+</div>
+
+<script>
+const questions = [
+{
+q: "Do‘konda non 4 000 so‘m. 2 ta non qancha turadi?",
+a: ["6 000", "8 000", "10 000", "12 000"],
+correct: 1
+},
+{
+q: "Xaridor 20 000 so‘m berdi. Mahsulot 15 000 so‘m. Qancha qaytim beriladi?",
+a: ["3 000", "4 000", "5 000", "6 000"],
+correct: 2
+},
+{
+q: "1 kilogramm olma 12 000 so‘m. 3 kg qancha?",
+a: ["24 000", "30 000", "36 000", "40 000"],
+correct: 2
+},
+{
+q: "Do‘konda 5 ta tuxum 10 000 so‘m. 10 ta tuxum qancha?",
+a: ["15 000", "20 000", "25 000", "30 000"],
+correct: 1
+},
+{
+q: "Xaridor 50 000 so‘mlik mahsulot oldi va 100 000 so‘m berdi. Qaytim qancha?",
+a: ["40 000", "45 000", "50 000", "60 000"],
+correct: 2
+},
+{
+q: "Bir litr sut 8 000 so‘m. 4 litr sut qancha?",
+a: ["24 000", "32 000", "36 000", "40 000"],
+correct: 1
+},
+{
+q: "Do‘konda xaridorga kim xizmat ko‘rsatadi?",
+a: ["Shifokor", "O‘qituvchi", "Sotuvchi", "Haydovchi"],
+correct: 2
+},
+{
+q: "Xaridor mahsulotni sotib olishdan oldin nima qilishi mumkin?",
+a: ["Narxini so‘rashi", "Uni yashirishi", "Do‘konni yopishi", "Pulni tashlashi"],
+correct: 0
+},
+{
+q: "3 ta daftar 6 000 so‘m. 1 ta daftar qancha?",
+a: ["1 000", "2 000", "3 000", "4 000"],
+correct: 1
+},
+{
+q: "Xaridor 25 000 so‘mlik mahsulot oldi va 30 000 so‘m berdi. Qaytim qancha?",
+a: ["2 000", "3 000", "5 000", "10 000"],
+correct: 2
+}
+];
+
+let current = 0;
+let score = 0;
+
+function showQuestion() {
+    const q = questions[current];
+
+    document.getElementById("number").textContent =
+        `Savol: ${current + 1}/${questions.length}`;
+
+    document.getElementById("question").textContent = q.q;
+    document.getElementById("result").textContent = "";
+    document.getElementById("next").hidden = true;
+
+    const answers = document.getElementById("answers");
+    answers.innerHTML = "";
+
+    q.a.forEach((answer, index) => {
+        const btn = document.createElement("button");
+        btn.textContent = answer;
+        btn.onclick = () => checkAnswer(index);
+        answers.appendChild(btn);
+    });
+}
+
+function checkAnswer(index) {
+    const q = questions[current];
+    const buttons = document.querySelectorAll("#answers button");
+
+    buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === q.correct) btn.style.background = "#16a085";
+        if (i === index && i !== q.correct)
+            btn.style.background = "#c0392b";
+    });
+
+    if (index === q.correct) {
+        score++;
+        document.getElementById("result").textContent =
+            "TO‘G‘RI JAVOB!";
+    } else {
+        document.getElementById("result").textContent =
+            "XATO! To‘g‘ri javob: " + q.a[q.correct];
+    }
+
+    document.getElementById("score").textContent =
+        "Ball: " + score;
+
+    document.getElementById("next").hidden = false;
+}
+
+function nextQuestion() {
+    current++;
+
+    if (current < questions.length) {
+        showQuestion();
+    } else {
+        document.querySelector(".container").innerHTML = `
+            <h1>VIKTORINA TUGADI!</h1>
+            <h2>Natijangiz: ${score}/${questions.length}</h2>
+            <button onclick="location.reload()">Qayta boshlash</button>
+        `;
+    }
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
