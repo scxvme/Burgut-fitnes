@@ -1,0 +1,226 @@
+/* Burgut Fitnes – umumiy uslublar (barcha sahifalar uchun) */
+
+:root {
+  --bg: #12151a;
+  --bg-2: #181c23;
+  --surface: #1e232c;
+  --line: #2b323d;
+  --text: #f3f5f7;
+  --muted: #a3adba;
+  --amber: #ffb020;
+  --orange: #ff6a1a;
+  --grad: linear-gradient(135deg, var(--amber), var(--orange));
+  --radius: 20px;
+  --font-head: "Outfit", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.08; margin: 0; }
+p { margin: 0; }
+
+/* ---------- Menyu ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 0.75rem 1.5rem;
+  padding: 0.9rem clamp(1rem, 5vw, 4rem);
+  background: rgba(18, 21, 26, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: flex; align-items: center; gap: 0.6rem;
+  text-decoration: none; font-family: var(--font-head);
+  font-weight: 700; font-size: 1.4rem;
+}
+.brand-mark { width: 38px; height: 26px; fill: var(--amber); }
+.main-nav { display: flex; gap: 0.25rem; margin-left: auto; }
+.main-nav a {
+  text-decoration: none; color: var(--muted); font-weight: 500;
+  padding: 0.5rem 1rem; border-radius: 999px;
+  transition: color 0.2s, background-color 0.2s;
+}
+.main-nav a:hover { color: var(--text); background: var(--surface); }
+.main-nav a[aria-current="page"] { color: var(--text); background: var(--surface); }
+
+/* ---------- Tugmalar ---------- */
+.btn {
+  display: inline-block; cursor: pointer;
+  padding: 0.9rem 1.6rem; border-radius: 999px; border: 1.5px solid transparent;
+  font: inherit; font-weight: 600; text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s, border-color 0.2s;
+}
+.btn-sm { padding: 0.6rem 1.2rem; font-size: 0.95rem; }
+.btn-primary { background: var(--grad); color: #1a1205; box-shadow: 0 8px 24px rgba(255, 106, 26, 0.3); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(255, 106, 26, 0.45); }
+.btn-ghost { border-color: var(--line); color: var(--text); }
+.btn-ghost:hover { border-color: var(--muted); background: var(--surface); }
+.btn-dark { background: #14110a; color: var(--amber); }
+.btn-dark:hover { transform: translateY(-2px); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 2rem;
+  min-height: 82vh;
+  padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 5vw, 4rem);
+  max-width: 82rem; margin: 0 auto;
+}
+.pill {
+  display: inline-block; margin-bottom: 1.5rem;
+  padding: 0.4rem 1rem; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--line);
+  color: var(--amber); font-size: 0.9rem; font-weight: 500;
+}
+.hero h1 { font-size: clamp(3rem, 8vw, 6rem); font-weight: 800; letter-spacing: -0.02em; }
+.grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { max-width: 33rem; margin: 1.5rem 0 2.2rem; font-size: 1.15rem; color: var(--muted); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+.hero-visual { position: relative; display: grid; place-items: center; min-height: 380px; }
+.glow {
+  position: absolute; width: 90%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 140, 30, 0.5), rgba(255, 106, 26, 0) 68%);
+  filter: blur(20px);
+}
+.emblem {
+  position: relative; width: min(68%, 280px); aspect-ratio: 1;
+  display: grid; place-items: center; border-radius: 32%;
+  background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+  transform: rotate(-6deg);
+}
+.emblem svg { width: 62%; fill: var(--amber); transform: rotate(6deg); }
+.chip {
+  position: absolute; padding: 0.6rem 1rem; border-radius: 14px;
+  background: rgba(30, 35, 44, 0.9); border: 1px solid var(--line);
+  backdrop-filter: blur(8px); font-size: 0.9rem; color: var(--muted);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+.chip strong { color: var(--text); font-family: var(--font-head); font-size: 1.05rem; margin-right: 0.3rem; }
+.chip-a { top: 12%; right: 2%; }
+.chip-b { bottom: 12%; left: 0; }
+
+/* ---------- Raqamlar ---------- */
+.stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  max-width: 82rem; margin: 0 auto;
+  border-block: 1px solid var(--line);
+}
+.stats div { padding: 1.8rem 1rem; text-align: center; border-left: 1px solid var(--line); }
+.stats div:first-child { border-left: 0; }
+.stats strong { display: block; font-family: var(--font-head); font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.stats span { color: var(--muted); font-size: 0.95rem; }
+
+/* ---------- Bo'limlar ---------- */
+.section { max-width: 82rem; margin: 0 auto; padding: clamp(3rem, 7vw, 6rem) clamp(1rem, 5vw, 4rem); }
+.section-head { margin-bottom: 2.2rem; }
+.section-head h2 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; letter-spacing: -0.01em; }
+.section-head p { margin-top: 0.6rem; color: var(--muted); }
+
+.bento { display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: auto auto; gap: 1.2rem; }
+.tile {
+  padding: 1.8rem; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--line);
+  transition: transform 0.25s, border-color 0.25s;
+}
+.tile:hover { transform: translateY(-4px); border-color: #4a3a22; }
+.tile-large { grid-row: span 2; display: flex; flex-direction: column; justify-content: flex-end; min-height: 320px;
+  background: linear-gradient(160deg, #2a2216, var(--surface) 60%); }
+.tile h3 { font-size: 1.6rem; font-weight: 700; margin: 1.1rem 0 0.5rem; }
+.tile p { color: var(--muted); max-width: 30rem; }
+.icon { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 16px; background: var(--grad); }
+.icon svg { width: 26px; height: 26px; fill: none; stroke: #1a1205; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.trainers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.trainer { padding: 1.6rem; border-radius: var(--radius); background: var(--bg-2); border: 1px solid var(--line); }
+.avatar {
+  width: 72px; height: 72px; display: grid; place-items: center; border-radius: 50%;
+  font-family: var(--font-head); font-weight: 700; font-size: 1.4rem; color: #1a1205; background: var(--grad);
+}
+.trainer h3 { font-size: 1.3rem; margin: 1rem 0 0.3rem; }
+.trainer p { color: var(--muted); font-size: 0.95rem; }
+
+.reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.reviews blockquote { margin: 0; padding: 1.6rem; border-radius: var(--radius); background: var(--surface); border-left: 4px solid var(--amber); }
+.reviews p { font-size: 1.05rem; }
+.reviews footer { margin-top: 1rem; color: var(--muted); font-size: 0.92rem; }
+
+/* ---------- CTA + ish vaqti ---------- */
+.cta {
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem; align-items: center;
+  padding: clamp(1.8rem, 5vw, 3.5rem); border-radius: 28px;
+  background: var(--grad); color: #1a1205;
+}
+.cta h2 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; }
+.cta p { margin: 0.8rem 0 1.6rem; max-width: 28rem; font-weight: 500; }
+.hours { margin: 0; padding: 1.2rem 1.5rem; border-radius: 18px; background: rgba(20, 17, 10, 0.88); color: var(--text); }
+.hours div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid #3a3326; }
+.hours div:last-child { border-bottom: 0; }
+.hours dt { color: var(--muted); }
+.hours dd { margin: 0; font-weight: 600; color: var(--amber); }
+
+/* ---------- Pastki qism ---------- */
+.site-footer {
+  display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem;
+  padding: 3rem clamp(1rem, 5vw, 4rem) 1.5rem; margin-top: 2rem;
+  background: var(--bg-2); border-top: 1px solid var(--line); color: var(--muted);
+}
+.site-footer p { margin-bottom: 0.35rem; }
+.site-footer a { text-decoration: none; }
+.site-footer a:hover { color: var(--amber); }
+.footer-brand { font-family: var(--font-head); font-weight: 700; font-size: 1.5rem; color: var(--text); }
+.footer-title { color: var(--text); font-weight: 600; }
+.copy { grid-column: 1 / -1; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: 0.9rem; }
+
+/* ---------- Sheriklar sahifalari uchun umumiy elementlar ---------- */
+.card { padding: 1.6rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+input, select, textarea {
+  width: 100%; padding: 0.8rem 1rem; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--bg-2); color: var(--text); font: inherit;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--amber); border-color: transparent; }
+label { display: block; margin-bottom: 0.4rem; font-weight: 500; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.8rem 1rem; text-align: left; border-bottom: 1px solid var(--line); }
+th { color: var(--amber); font-weight: 600; }
+
+/* ---------- Planshet va telefon ---------- */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .hero-visual { min-height: 300px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stats div:nth-child(3) { border-left: 0; }
+  .stats div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .bento, .trainers, .reviews, .cta { grid-template-columns: 1fr; }
+  .tile-large { grid-row: auto; min-height: 240px; }
+  .site-footer { grid-template-columns: 1fr 1fr; }
+  .site-footer .footer-col:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .site-header .btn-sm { display: none; }
+  .main-nav { margin-left: 0; width: 100%; }
+  .main-nav a { padding: 0.5rem 0.8rem; }
+  .hero-actions .btn { width: 100%; text-align: center; }
+  .chip-a { right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}

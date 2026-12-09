@@ -1,0 +1,1 @@
+print("Loyihamizga xush kelibsiz hurmatli mijoz !")
